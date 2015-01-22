@@ -46,3 +46,16 @@ The default number of results to return per page (if no pagination is specified 
 Sunspot.config.pagination.default_per_page = 30
 </code>
 </pre>
+
+h3. Pagination with random ordering
+
+By specifying a seed value for the random sort order you can return a stable set of results allowing you to paginate randomly ordered results.
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  paginate(:page => 2, :per_page => 15)
+  order_by(:random, :seed => 1234)
+end
+</code>
+</pre>
