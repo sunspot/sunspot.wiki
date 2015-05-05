@@ -143,7 +143,7 @@ Sunspot.search(Post) do
   any_of do
     with(:featured, true)
     all_of do
-      with(:publshed_at).less_than(Time.now)
+      with(:published_at).less_than(Time.now)
       with(:expired_at).greater_than(Time.now)
     end
   end
