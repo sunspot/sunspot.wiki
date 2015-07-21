@@ -50,6 +50,11 @@ Then you can copy the rake tasks directly into your project.
 
 <pre><code>cp `bundle show sunspot_solr`/lib/sunspot/solr/tasks.rb lib/tasks/sunspot.rake</code></pre>
 
+Also replace the Ruby >= 1.9.x syntax of the task definition with the Ruby 1.8.x sytax like
+
+<pre><code>task :start => :environment do</code></pre>
+
+
 h2. Starting a local instance of Solr
 
 Now it's time to start Solr. Solr is a standalone HTTP server, but Sunspot comes packaged with a copy of it that's already configured to work with Sunspot; use the rake task to fire it up:
