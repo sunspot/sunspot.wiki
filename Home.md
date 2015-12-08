@@ -24,8 +24,6 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 
 [[Building queries by hand]]
 
-[[Working with adapters]]
-
 [[Configuring Solr for use with Sunspot in development, testing, and production]]
 
 [[Indexing rich text documents (Solr Cell)]]
