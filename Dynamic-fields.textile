@@ -11,7 +11,7 @@ class MyClass
   searchable do 
     dynamic_integer :custom_category_ids, :multiple => true do 
       custom_categories.inject(Hash.new { |h, k| h[k] = [] }) do |map, custom_category| 
-        map[custom_category.id] << custom_category_values_for(custom_category)
+        map[custom_category.name] << custom_category_values_for(custom_category)
         map
       end 
     end 
@@ -22,8 +22,10 @@ search = MyClass.search do
     facet(some_custom_category.id) 
   end 
 end 
-facet = search.facet(:custom_categories, some_custom_category.id)
+facet = search.facet(:custom_categories, some_custom_category.name)
 ```
+
+Do not use "integer id key" as it doesn't work well with exclude you will get an error no adapter configured for fix null
 
 Excerpted from [[this conversation|http://groups.google.com/group/ruby-sunspot/browse_thread/thread/fc20368a97652f0b]]
 
