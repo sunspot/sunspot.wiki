@@ -2,7 +2,9 @@ h2. Installation (Rails 3)
 
 First, add it to your <code>Gemfile</code>:
 
-<pre><code>gem 'sunspot_rails', '~> 1.3.0'</code></pre>
+```ruby
+gem 'sunspot_rails', '~> 1.3.0'
+```
 
 Update your bundle:
 
@@ -18,7 +20,9 @@ h2. Installation (Rails 2.3)
 
 Simply add the following to your <code>Gemfile</code>:
 
-<pre><code>gem 'sunspot_rails'</code></pre>
+```ruby
+gem 'sunspot_rails'
+```
 
 Or, if you're using <code>config.gem</code> statements, first install the gem:
 
@@ -67,12 +71,14 @@ h2. Model Configuration
 
 For our app, let's assume we've got a <code>Post</code> model, with <code>title</code> and <code>body</code> fields. To set it up for keyword search, we use the <code>searchable</code> method:
 
-<pre><code>class Post < ActiveRecord::Base
+```ruby
+class Post < ActiveRecord::Base
   searchable do
     text :title, :default_boost => 2
     text :body
   end
-end</code></pre>
+end
+```
 
 Note that <code>text</code> here means that you're creating a field that's fulltext-searchable. It'll be broken apart into individual keywords, and then those keywords will be matched against the words in keyword search queries. There are quite a few other field types, but <code>text</code> is the only one that is searched by keywords. See [[Setting up classes for search and indexing]] for more on the different types of fields and how they work.
 
@@ -86,24 +92,28 @@ h2. Adding search to your application
 
 Sunspot and Solr can do a lot more than simple keyword search, but since we'd like to have you up and running in five minutes, let's stick with that for now. Let's assume you've got a search form where a user types in some keywords, which submits a <code>:q</code> param to the <code>PostsController#search</code> method.
 
-<pre><code>class PostsController < ApplicationController
+```ruby
+class PostsController < ApplicationController
   def search
     @search = Post.search(:include => [:comments]) do
       keywords(params[:q])
     end
   end
-end</code></pre>
+end
+```
 
 Our <code>@search</code> variable is assigned an object of class <code>Sunspot::Search</code>. Here's how we'll work with it in the view:
 
-<pre><code>.results
+```haml
+.results
   - @search.each_hit_with_result do |hit, post|
     .result
       %h2= h post.title
       %h6== (#{h hit.score})
       %p= h truncate(post.body, :length => 100)
 .pagination
-  = will_paginate(@search.results)</code></pre>
+  = will_paginate(@search.results)
+```
 
 And there you have it -- awesome fulltext search in your Rails app. Now you're up and running, but there's a lot more to learn -- be sure to check out all the sections of the wiki to find out about all the powerful things Solr and Sunspot can do.
 
