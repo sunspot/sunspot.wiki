@@ -6,14 +6,12 @@ The simplest and most widely useful type of facet that Solr provides is the fiel
 
 Sunspot uses the @facet@ method in the DSL to specify field facets. The @facet@ method can take one or more field name arguments, followed optionally by a hash of options (which will be applied to the facets for all of the specified fields). Let's take a simple example, a single field facet with no options:
 
-<pre>
-<code>
+```ruby
 Sunspot.search(Post) do
   with(:blog_id, 1)
   facet(:category_ids)
 end
-</code>
-</pre>
+```
 
 The @facet@ call tells Solr, "return a list of all of the category IDs that documents in Blog 1 have, with a count of documents matching each category ID". See [[Working with search]] for details on how to access that information from the Search object.
 
@@ -26,22 +24,15 @@ h2. Date Facets
 These aren't explicitly supported by Sunspot currently (2.0) but are a good example of how you can manually manipulate parameters.
 
 Given a declaration of
-
-<pre>
-<code>
-class Entry 
-...
-searchable do
-  ...
-  time    :updated_at
+```ruby
+class Entry
+  searchable do
+    time :updated_at
+  end
 end
-</code>
-</pre>
-
+```
 I can find the counts of entries updated between April 1 and today April 10 by day, only including days with at least 1 update.
-
-<pre>
-<code>
+```ruby
 @search = Sunspot.search(Entry) do
   fulltext '*:*'
   adjust_solr_params do |params|
@@ -60,5 +51,4 @@ end
   date = date_s.to_time
   print "#{date} - #{count}\n"
 }
-</code>
-</pre>
+```
