@@ -1,7 +1,6 @@
 Sometimes it is possible that Solr returns only partial results. It can be caused for example when you perform expensive query on a large index (more about this can be read on "Websolr support page":http://help.websolr.com/kb/common-problems/why-am-i-getting-partial-results). To deal with that, first you have to do is to detect that you got partial results. If so, you may benefit from retrying your search additional time(s). This is effective because Solr caches results of previous searching.
 
-<pre>
-<code>
+```ruby
 def results
   retry_search = true
   search_count = 0
@@ -18,5 +17,4 @@ def results
 
   search.results
 end
-</code>
-</pre>
+```
