@@ -2,7 +2,7 @@ h2. Stubbing out Sunspot during testing
 
 If you want to prevent any test from running a Solr search, which you probably do, you can do so within your <code>spec_helper.rb</code> as opposed to having to do it in lots of <code>describe</code> blocks. The code below has been tested and works with <code>sunspot</code>/<code>sunspot-rails</code> <code>v1.0.3</code>.
 
-<pre>
+```ruby
 require 'sunspot/rails/spec_helper'
 
 RSpec.configure do |config|
@@ -14,13 +14,13 @@ RSpec.configure do |config|
     ::Sunspot.session = ::Sunspot.session.original_session
   end
 end
-</pre>
+```
 
 Note: This does not work with Sunspot v 1.1.0. Instead, create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
 
-<pre>
+```ruby
 Sunspot.session = Sunspot::Rails::StubSessionProxy.new(Sunspot.session)
-</pre>
+```
 
 Note that if you're using will_paginate, your code may break, because Sunspot.search.results will be an empty array instead of a WillPaginate::Collection.
 
@@ -36,7 +36,7 @@ It's also possible to start up a Solr instance for tests. This is what I came up
 
 You may want to add the following helper under <code>spec/support/</code>
 
-<pre>
+```ruby
 $original_sunspot_session = Sunspot.session
 Sunspot.session = Sunspot::Rails::StubSessionProxy.new($original_sunspot_session)
 
@@ -60,11 +60,11 @@ module SolrSpecHelper
     Sunspot.session = $original_sunspot_session
   end
 end
-</pre>
+```
 
 Now, if you want to actually test the sunspot behavior rather than stubbing it, you should be able to call <code>solr_setup</code> before all your rspec examples for a given specific file:
 
-<pre>
+```ruby
 require 'spec_helper'
 
 
@@ -85,7 +85,7 @@ describe YourModel do
     end
   end
 end
-</pre>
+```
 
 Note that this works even if you have a Solr instance running for development, because Sunspot::Rails::Server is smart enough to create a different instance based on RAILS_ENV.
 
