@@ -24,6 +24,7 @@ h2. Date Facets
 These aren't explicitly supported by Sunspot currently (2.0) but are a good example of how you can manually manipulate parameters.
 
 Given a declaration of
+
 ```ruby
 class Entry
   searchable do
@@ -31,7 +32,9 @@ class Entry
   end
 end
 ```
+
 I can find the counts of entries updated between April 1 and today April 10 by day, only including days with at least 1 update.
+
 ```ruby
 @search = Sunspot.search(Entry) do
   fulltext '*:*'
