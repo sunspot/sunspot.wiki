@@ -30,3 +30,7 @@ Change this line/block to:
 ```
 3. (re)Start Solr and run `rake sunspot:solr:reindex`
 4. Things should work
+
+NOTE:
+
+`minGramSize` and `maxGramSize` set the size of the substrings that you can search for.  2 - 15 means you can search for 2 letter substrings up to 15 letter substrings.  If you don't need to search for "fo" within "foo", you can adjust these ranges to suit your individual requirements.
